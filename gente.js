@@ -11,9 +11,9 @@ const TIME = [
     pele: '#e8b490', cabelo: ['#17100d', '#2d211a'], olho: '#3b2416', boca: '#bd7060', genero: 'm', },
   { id: 'cunha', nome: 'Luis Cunha', cargo: 'Fullstack', cor: '#dd6a16',
     pele: '#e3ae89', cabelo: ['#23150e', '#432b1c'], olho: '#4a2d18', boca: '#bd7060', genero: 'm', },
-  { id: 'diego', nome: 'Diego', cargo: 'Analista de dados', cor: '#2a8f42',
+  { id: 'diego', nome: 'Diego', cargo: 'Cientista de Dados', cor: '#2a8f42',
     pele: '#74472c', cabelo: ['#17110e', '#17110e'], olho: '#2a1710', boca: '#87493e', genero: 'm', },
-  { id: 'aime', nome: 'Aimê', cargo: 'Analista de dados', cor: '#a3214f',
+  { id: 'aime', nome: 'Aimê', cargo: 'Cientista de Dados', cor: '#a3214f',
     pele: '#efbf9f', cabelo: ['#241013', '#7d1a3f'], olho: '#38200f', boca: '#cf6a68', genero: 'f', }
 ];
 TIME.forEach(p => Object.assign(p, MENSAGENS));
