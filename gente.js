@@ -9,7 +9,7 @@ const TIME = [
     pele: '#f4cbb0', cabelo: ['#6f4830', '#d3a062'], olho: '#6a4424', boca: '#dd5a58', genero: 'f', },
   { id: 'gomes', nome: 'Luiz Gomes', cargo: 'Tech Lead', cor: '#1f55c0',
     pele: '#e8b490', cabelo: ['#17100d', '#2d211a'], olho: '#3b2416', boca: '#bd7060', genero: 'm', },
-  { id: 'cunha', nome: 'Luis Cunha', cargo: 'Fullstack', cor: '#dd6a16',
+  { id: 'cunha', nome: 'Luis Cunha', cargo: 'Desenvolvedor Back-end', cor: '#dd6a16',
     pele: '#e3ae89', cabelo: ['#23150e', '#432b1c'], olho: '#4a2d18', boca: '#bd7060', genero: 'm', },
   { id: 'diego', nome: 'Diego', cargo: 'Cientista de Dados', cor: '#2a8f42',
     pele: '#74472c', cabelo: ['#17110e', '#17110e'], olho: '#2a1710', boca: '#87493e', genero: 'm', },
