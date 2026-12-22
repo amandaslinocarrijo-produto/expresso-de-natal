@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Expresso de Natal</title>
+<meta name="description" content="Expresso de Natal: uma jornada na neve até a Grande Árvore.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Expresso de Natal">
+<meta property="og:description" content="Uma jornada na neve até a Grande Árvore. Escolha quem é você e jogue até o final!">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l9 12h-4l7 9H4l7-9H7z' fill='%231d7a4c'/%3E%3Cpath d='M14 24h4v5h-4z' fill='%237a4a2e'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Lilita One";src:url(lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{color-scheme:light;--ink:#3b2148;--verm:#e8263c;--creme:#fff6e6;--ouro:#ffc42e;--verde:#38b54f;--azul:#2f8bff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#7cc6f5;color:var(--ink);font:800 16px/1.4 Nunito,system-ui,sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+h1,h2,h3,.t{font-family:"Lilita One","Nunito",sans-serif;font-weight:400;margin:0;line-height:1.05}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+[hidden]{display:none!important}
+.tela{position:fixed;inset:0;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:center}
+button{font:400 20px/1 "Lilita One",Nunito,sans-serif;color:#fff;border:0;cursor:pointer;min-height:44px;border-radius:18px;padding:13px 22px 15px;background:linear-gradient(#7fe06a,#38b54f 55%,#2ea045);box-shadow:inset 0 3px 0 #c8ffb4,inset 0 -5px 0 #1f7d35,0 5px 0 #17592a,0 10px 18px #0b2a4455;text-shadow:0 2px 0 #1f7d35;transition:transform .12s,filter .12s;touch-action:manipulation}
+button:hover{filter:brightness(1.07);transform:translateY(-2px)}button:active{transform:translateY(3px)}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button.g{font-size:clamp(24px,4vw,32px);padding:18px 40px 22px;border-radius:26px}
+button.o{background:linear-gradient(#ffe27a,#ffc42e 55%,#f7a81b);box-shadow:inset 0 3px 0 #fff6c9,inset 0 -5px 0 #c97a08,0 5px 0 #8d5203,0 10px 18px #0b2a4455;color:#6b3600;text-shadow:0 1px 0 #fff2b0}
+button.r{width:52px;height:52px;min-height:0;padding:0 0 3px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#6fc0ff,#2f8bff 55%,#2273dd);box-shadow:inset 0 3px 0 #c2e6ff,inset 0 -4px 0 #1757ad,0 4px 0 #123f7d,0 7px 14px #0b2a4455;text-shadow:0 2px 0 #1757ad}
+button.r.o{background:linear-gradient(#ffe27a,#ffc42e 55%,#f7a81b);box-shadow:inset 0 3px 0 #fff6c9,inset 0 -4px 0 #c97a08,0 4px 0 #8d5203,0 7px 14px #0b2a4455;text-shadow:none}
+#guia .meio{position:sticky;bottom:0;padding-top:8px;background:linear-gradient(#fff6e600,var(--creme) 22%)}
+button svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.painel{background:var(--creme);border-radius:30px;box-shadow:inset 0 0 0 5px #fff,0 0 0 6px #c98348,0 0 0 9px #8a4a2c,0 18px 40px #0a1c4477;padding:26px}
+/* abertura */
+#logo{text-align:center;margin-top:2vh;color:#fff;transform:rotate(-2.5deg)}
+#logo h1{font-size:clamp(54px,12.5vmin,124px);line-height:.84;letter-spacing:-.01em;color:#fff;-webkit-text-stroke:.16em #b8142c;paint-order:stroke fill;filter:drop-shadow(0 .055em 0 #6d0a1c) drop-shadow(0 .12em .1em #0a1c4466)}
+#logo h1 b{display:block;font-weight:400;font-size:1.42em;color:#ffd84a}
+#logo p{display:inline-block;margin:20px 0 0;background:#2f8bff;color:#fff;border-radius:99px;padding:8px 22px 10px;font:400 clamp(16px,2.5vmin,22px)/1.2 "Lilita One",sans-serif;box-shadow:inset 0 3px 0 #8cc8ff,0 4px 0 #1757ad}
+#abre{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+#abre small{color:#fff;font-size:14px;text-shadow:0 1px 4px #0a1c44,0 0 12px #0a1c44}
+#carga{width:min(320px,80vw);height:26px;border-radius:20px;background:#fff;padding:5px;box-shadow:0 0 0 5px #b8142c,0 8px 20px #0a1c4466}#carga i{display:block;height:100%;width:8%;border-radius:12px;background:repeating-linear-gradient(115deg,#e8263c 0 14px,#ff7a86 14px 28px);transition:width .3s}
+/* escolha */
+#escolha h2{font-size:clamp(28px,5vmin,46px);color:#fff;-webkit-text-stroke:.2em #2358b8;paint-order:stroke fill;text-align:center}
+#quem{margin-top:auto;display:flex;align-items:center;gap:14px;max-width:100%}
+#ficha{text-align:center;padding:16px 26px 18px;width:min(330px,56vw)}#ficha h3{font-size:clamp(28px,5vmin,40px)}#ficha p{margin:2px 0 0;font-size:17px;color:#855a77}
+#chips{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap;justify-content:center}
+#chips button{width:62px;height:62px;min-height:0;padding:0;border-radius:50%;overflow:hidden;background:var(--c);box-shadow:0 0 0 4px #fff,0 5px 0 4px #23407d55}#chips button[aria-pressed=true]{box-shadow:0 0 0 5px var(--ouro),0 0 0 8px #8d5203;transform:scale(1.13)}
+#chips img{width:100%;height:100%;display:block;object-fit:cover}
+/* guia e mapa */
+.centro{justify-content:center;background:#0a1c4466}
+#guia .painel{width:min(860px,100%);max-height:100%;overflow:auto}
+#guia h2,#mapa h2{font-size:clamp(28px,5vmin,42px);text-align:center;color:var(--verm)}
+#passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+#passos div{background:#fff;border-radius:22px;padding:14px 12px;text-align:center;box-shadow:0 4px 0 #ecd9bb;font-size:15px;line-height:1.35}
+#passos svg{width:100%;height:92px}#passos h3{font-size:21px;margin:8px 0 4px}
+#teclas{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;font-size:15px;margin:0 0 18px}
+kbd{font:900 14px Nunito,sans-serif;background:#fff;border-radius:8px;padding:3px 9px 5px;box-shadow:inset 0 0 0 2px #d9c2a0,0 3px 0 #c5a87d;display:inline-block;margin:0 2px}
+.meio{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+#mapa .painel{padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center;max-height:100%}
+#mapaC{display:block;border-radius:20px;width:min(92vw - 32px,100dvh - 210px,680px);aspect-ratio:1;touch-action:none}
+/* jogo */
+#hud{pointer-events:none;display:block}#hud button{pointer-events:auto}
+#obj{position:absolute;left:max(14px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));display:flex;gap:10px;align-items:center;padding:8px 18px 8px 8px;border-radius:26px;max-width:min(370px,calc(100% - 168px));box-shadow:inset 0 0 0 3px #fff,0 0 0 4px #c98348,0 8px 18px #0a1c4444}
+#obj img{width:44px;height:44px;border-radius:50%;background:var(--c);flex:none}
+#obj h3{font-size:16px;color:var(--verm)}#obj p{margin:1px 0 0;font-size:13px;line-height:1.25}
+#lado{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;gap:10px}
+#mini{width:128px;height:128px;border-radius:50%;box-shadow:0 0 0 5px #fff,0 0 0 9px #c98348,0 10px 20px #0a1c4455;display:block;pointer-events:auto;cursor:pointer}
+#lado div{display:flex;gap:8px}#lado button.r{width:44px;height:44px}#lado svg{width:21px;height:21px}
+#conta{position:absolute;left:max(14px,env(safe-area-inset-left));top:calc(max(14px,env(safe-area-inset-top)) + 72px);display:flex;gap:8px}
+.pin{display:flex;align-items:center;gap:7px;background:#fff;border-radius:99px;padding:4px 14px 5px 6px;font:400 19px "Lilita One",sans-serif;box-shadow:0 4px 0 #23407d33}.pin svg{width:28px;height:28px}
+#rel{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));translate:-50% 0;font:400 44px/1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:9px #e2571b;paint-order:stroke fill}#rel.fim{-webkit-text-stroke-color:#c0112b}
+#faixa{position:absolute;left:50%;top:max(16px,env(safe-area-inset-top));translate:-50% 0;width:max-content;max-width:min(440px,calc(100% - 660px));text-align:center;opacity:0;scale:.7;transition:.35s cubic-bezier(.2,1.5,.4,1)}#faixa.on{opacity:1;scale:1}
+#faixa h2{font-size:26px;color:#ffe05a;-webkit-text-stroke:5px #a01228;paint-order:stroke fill}#faixa p{display:inline-block;margin:5px 0 0;background:#fffffff0;border-radius:16px;padding:4px 14px 6px;font-size:14px;line-height:1.25}
+#fala{position:absolute;left:max(14px,env(safe-area-inset-left));top:calc(max(14px,env(safe-area-inset-top)) + 112px);width:270px;translate:-20px 0;opacity:0;transition:.3s;display:flex;gap:9px;align-items:center;padding:6px 12px 8px 6px;border-radius:18px;background:#fff6e6f0;box-shadow:0 0 0 2px #c98348,0 4px 12px #0a1c4433}#fala.on{opacity:1;translate:0 0}
+#fala img{width:38px;height:38px;border-radius:50%;background:#ff9db4;flex:none}#fala b{font:400 13px "Lilita One",sans-serif;color:var(--verm);display:block;line-height:1}#fala p{margin:2px 0 0;font-size:13.5px;line-height:1.22}
+#aviso{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));background:#2b1b46e6;color:#fff;border-radius:99px;padding:7px 16px 9px;font-size:14px;max-width:min(520px,calc(100% - 390px));border-radius:26px;transition:opacity .25s;opacity:0}#aviso.on{opacity:1}#aviso kbd{color:var(--ink)}
+#manche{display:none;position:absolute;left:max(22px,env(safe-area-inset-left));bottom:max(26px,env(safe-area-inset-bottom));width:136px;height:136px;border-radius:50%;background:#ffffff40;box-shadow:inset 0 0 0 4px #ffffffa0;pointer-events:auto;touch-action:none}#manche i{position:absolute;left:36px;top:36px;width:64px;height:64px;border-radius:50%;background:linear-gradient(#fff,#cfdcf0);box-shadow:0 4px 12px #0a1c4466}.mao #manche{display:block}.so{display:none}.mao .so{display:inline}.mao .tec,.mao #acoes kbd{display:none}
+#acoes{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:12px}
+.ac{position:relative;width:72px;height:72px;min-height:0;padding:0 0 4px;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:1px;background:radial-gradient(circle closest-side,var(--c) 84%,#0000 86%),conic-gradient(#fff calc(var(--p,1)*360deg),#ffffff3d 0);box-shadow:0 6px 16px #0a1c4466;text-shadow:0 1px 2px #0006;touch-action:none}.ac svg{width:26px;height:26px;stroke-width:2.4}.ac b{font:900 12px Nunito,sans-serif}.ac kbd{position:absolute;bottom:-9px;color:var(--ink);font-size:12px;padding:1px 7px 3px;text-shadow:none}.ac.on{box-shadow:0 0 0 5px #9fe8ff,0 0 26px #6fdcff}.ac.vazio{filter:saturate(.35)}
+.mao #acoes{display:grid;grid-template-columns:auto auto;gap:10px}
+#agir{position:absolute;left:50%;bottom:112px;translate:-50% 0;font-size:22px;white-space:nowrap}.mao #agir{bottom:206px}#bTroca{position:absolute;left:max(14px,env(safe-area-inset-left));top:calc(max(14px,env(safe-area-inset-top)) + 140px);font-size:16px;padding:10px 16px 12px}#agir[hidden]{display:none}#agir kbd{font-size:16px;margin-right:6px}
+.mao #aviso{left:14px;right:14px;max-width:none;text-align:center;bottom:calc(max(26px,env(safe-area-inset-bottom)) + 178px)}
+/* final */
+#abrir{pointer-events:none}#abrir h2{font-size:clamp(28px,5.6vmin,52px);text-align:center;color:#fff;-webkit-text-stroke:.18em #a01228;paint-order:stroke fill}#abrir p{background:#fff;border-radius:99px;padding:7px 20px 9px;margin:10px 0 0;text-align:center}
+#balao{position:fixed;z-index:3;translate:-28% calc(-100% - 26px);background:#fff;border-radius:28px;padding:14px 24px 16px;text-align:center;box-shadow:0 0 0 4px #3b2148,0 12px 26px #0a1c4455;width:max-content;opacity:0;scale:.5;transform-origin:28% 110%;transition:.45s cubic-bezier(.2,1.6,.4,1);max-width:min(340px,calc(100vw - 30px));pointer-events:none}#balao.on{opacity:1;scale:1}#balao b{font:400 clamp(24px,4.6vmin,34px)/1.1 "Lilita One",sans-serif;color:var(--verm);display:block}#balao span{font-size:15px}#balao::before,#balao::after{content:'';position:absolute;left:26%;border:solid transparent}#balao::before{top:100%;border-width:26px 20px 0 6px;border-top-color:#3b2148;margin-left:-4px}#balao::after{top:calc(100% - 3px);border-width:20px 14px 0 4px;border-top-color:#fff}
+#bHug{position:fixed;z-index:3;left:50%;bottom:max(26px,env(safe-area-inset-bottom));translate:-50% 0}@media(min-aspect-ratio:1/1){#bHug{left:auto;right:max(5vw,24px);translate:0 0}}
+#carta .painel{width:min(540px,100%);text-align:center;padding:30px 28px 26px;animation:pula .5s cubic-bezier(.2,1.5,.4,1)}#carta img,#fim img{width:112px;height:112px;border-radius:50%;background:#ff9db4;box-shadow:0 0 0 5px #fff,0 6px 0 5px #ecd9bb;margin-top:-84px}
+#carta p,#fim p.m{font-size:clamp(20px,3.3vmin,26px);line-height:1.35;margin:16px 0 22px;text-wrap:balance}#carta .de,#fim .de{font:400 18px "Lilita One",sans-serif;color:var(--verm);display:block;margin-top:14px}
+#fim .painel{width:min(620px,100%);text-align:center;padding:30px 26px;animation:pula .5s cubic-bezier(.2,1.5,.4,1);max-height:calc(100% - 60px);overflow:visible}#fim h2{font-size:clamp(30px,5.6vmin,46px);color:var(--verm);margin-top:14px}
+#fim .painel{position:relative}#bFecha{position:absolute;right:14px;top:14px;width:46px;height:46px}#carta h2{font-size:clamp(30px,6vmin,46px);color:var(--verm);margin-top:14px;text-wrap:balance}#carta.ouro .painel{width:min(620px,100%);box-shadow:inset 0 0 0 5px #fff,0 0 0 7px var(--ouro),0 0 0 11px #b87408,0 0 60px #ffd76a99}#carta.ouro p{font-size:clamp(17px,2.7vmin,21px)}
+#menuFim{position:fixed;z-index:3;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:0 14px}#menuFim button{font-size:17px;padding:11px 18px 13px}
+#nums{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 20px}#nums div{background:#fff;border-radius:18px;padding:8px 16px 10px;box-shadow:0 4px 0 #ecd9bb;font-size:14px}#nums b{display:block;font:400 26px "Lilita One",sans-serif;color:var(--verde)}
+@keyframes pula{from{scale:.5;opacity:0}}
+@media(max-width:720px){#passos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#passos svg{height:62px}#guia .painel{padding:20px 14px}#mini{width:92px;height:92px}#obj{max-width:calc(100% - 130px);padding-right:12px}#obj img{width:44px;height:44px}#obj h3{font-size:16px}#obj p{font-size:13px}#lado button.r{width:40px;height:40px}#lado div{flex-direction:column}#chips{gap:6px;flex-wrap:nowrap}#chips button{width:43px;height:43px}#passos div{font-size:13.5px;padding:10px 8px;line-height:1.25}#passos h3{font-size:18px}#teclas{gap:3px 16px;font-size:14px;margin-bottom:8px}#rel{top:124px}#quem button.r{width:46px;height:46px}#fala{width:min(270px,calc(100% - 112px))}#faixa{top:200px;max-width:calc(100% - 28px)}#faixa h2{font-size:23px}#conta{top:calc(max(14px,env(safe-area-inset-top)) + 74px)}#ficha{padding:12px 10px 14px}}
+@media(max-height:520px){#logo{margin-top:0}#passos svg{height:44px}#passos{margin:8px 0}#passos div{padding:8px;font-size:13px}#guia .painel{padding:14px}#teclas{margin-bottom:8px}#mini{width:88px;height:88px}#lado div{flex-direction:row}#faixa{max-width:calc(100% - 520px)}#faixa h2{font-size:20px}#faixa p{font-size:13px}.mao #aviso{left:190px;right:190px;bottom:14px;top:auto}.mao #agir{bottom:70px;font-size:19px}#mapa .painel{display:grid;grid-template-columns:auto auto;gap:14px 24px;align-items:center}#mapaC{grid-row:1/3;width:calc(100dvh - 76px)}#mapa h2{align-self:end}#mapa button{align-self:start}#escolha{align-items:flex-start}#escolha h2{align-self:center}#ficha{width:210px}#escolha #bSou{margin-left:80px;font-size:22px;padding:12px 28px 15px}#guia button.g{font-size:21px;padding:11px 28px 14px}#chips{margin:6px 0}#chips button{width:44px;height:44px}#ficha{padding:6px 14px 8px}#carta p,#fim p.m{font-size:17px;margin:8px 0 12px}#carta img,#fim img{width:70px;height:70px;margin-top:-56px}#nums{margin-bottom:10px}#fim .painel{padding:20px}#fim h2{margin-top:6px;font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv" tabindex="-1" aria-label="Mundo do jogo em 3D"></canvas>
+
+<section class="tela" id="titulo">
+  <div id="logo"><h1>Expresso de<b>Natal</b></h1><p>Uma jornada na neve até a Grande Árvore</p></div>
+  <div id="abre"><div id="carga"><i></i></div><button class="g" id="bJogar" hidden>Jogar</button><small>Melhor com o som ligado</small></div>
+</section>
+
+<section class="tela" id="escolha" hidden>
+  <h2>Quem é você?</h2>
+  <div id="quem"><button class="r" id="bAnt" aria-label="Pessoa anterior"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><div class="painel" id="ficha"><h3></h3><p></p></div><button class="r" id="bPro" aria-label="Próxima pessoa"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
+  <div id="chips"></div>
+  <button class="g" id="bSou">Sou eu!</button>
+</section>
+
+<section class="tela centro" id="guia" hidden><div class="painel">
+  <h2>Como jogar</h2>
+  <div id="passos">
+    <div><svg viewBox="0 0 120 80"><path d="M22 38h26l10-16h26l8 16h12v18H22z" fill="#2f8bff" stroke="#2f8bff" stroke-width="8" stroke-linejoin="round"/><circle cx="42" cy="60" r="12" fill="#24252d"/><circle cx="42" cy="60" r="5" fill="#fff"/><circle cx="88" cy="60" r="12" fill="#24252d"/><circle cx="88" cy="60" r="5" fill="#fff"/><path d="M18 44H2m14 10H6" stroke="#ffb52e" stroke-width="5" stroke-linecap="round"/></svg><h3>Entre no carrinho</h3><span class="tec">Chegue perto e aperte E. De longe, o E traz o carrinho até você. E de novo para sair.</span><span class="so">Chegue perto e toque em Entrar. De longe, o botão traz o carrinho até você.</span></div>
+    <div><svg viewBox="0 0 120 80"><path d="M18 62h84v14H18z" fill="#cfe6ff"/><rect x="38" y="30" width="44" height="36" rx="6" fill="#e8263c"/><rect x="55" y="30" width="10" height="36" fill="#ffd84a"/><rect x="33" y="22" width="54" height="14" rx="5" fill="#ff5265"/><rect x="55" y="22" width="10" height="14" fill="#ffd84a"/><path d="M60 22C46 2 34 14 60 22c26-8 14-20 0 0" fill="none" stroke="#ffc42e" stroke-width="6"/></svg><h3>Junte presentes</h3>A seta aponta o próximo. No lago, chegue perto do pinguim e ele entrega.</div>
+    <div><svg viewBox="0 0 120 80"><circle cx="60" cy="40" r="35" fill="#bfeaff" stroke="#3fb3d8" stroke-width="4"/><path d="M36 28q8-14 24-14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="60" cy="34" r="9" fill="#e9b290"/><path d="M44 62q0-17 16-17t16 17z" fill="#c8202f"/></svg><h3>Use o escudo</h3>A bolha protege você por 5 segundos do urso e da raposa.</div>
+    <div><svg viewBox="0 0 120 80"><path d="m60 8 26 32H74l18 24H28l18-24H34z" fill="#27a862" stroke="#27a862" stroke-width="5" stroke-linejoin="round"/><rect x="54" y="64" width="12" height="12" fill="#7a4a2e"/><circle cx="52" cy="38" r="4" fill="#ff2e48"/><circle cx="67" cy="48" r="4" fill="#ffd84a"/><circle cx="46" cy="56" r="4" fill="#ff5fb8"/><circle cx="60" cy="8" r="6" fill="#ffc42e"/></svg><h3>Chegue à árvore</h3>Ela fica no fim da Estrada da Serra. Lá você abre os presentes.</div>
+  </div>
+  <p id="teclas"></p>
+  <div class="meio"><button class="g" id="bGuia">Ver o mapa</button></div>
+</div></section>
+
+<section class="tela centro" id="mapa" hidden><div class="painel"><h2>Mapa da jornada</h2><canvas id="mapaC" width="1100" height="1100" aria-label="Mapa: a jornada começa na Vila da Largada, passa pela Floresta, pelo Lago Congelado e pela Estrada da Serra e termina na Grande Árvore"></canvas><button id="bMapa">Começar a jornada</button></div></section>
+
+<section class="tela" id="hud" hidden>
+  <div class="painel" id="obj"><img alt=""><div><h3></h3><p></p></div></div>
+  <div id="conta"><span class="pin" title="Presentes"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#e8263c"/><rect x="2" y="6" width="20" height="5" rx="1.5" fill="#ff5265"/><path d="M12 6v15" stroke="#ffd84a" stroke-width="4"/><path d="M12 6C6-1 3 6 12 6s6-7 0 0" fill="none" stroke="#ffc42e" stroke-width="2.4"/></svg><span id="nP">0</span></span><span class="pin" title="Cartas da Amanda"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3" fill="#ffc42e"/><path d="m3 7 9 7 9-7" fill="none" stroke="#a8620a" stroke-width="2.2"/></svg><span id="nC">0/8</span></span></div>
+  <button class="o" id="bTroca" hidden>Trocar de pessoa</button>
+  <div id="lado"><canvas id="mini" width="256" height="256" role="button" aria-label="Abrir o mapa"></canvas><div><button class="r" id="bM" aria-label="Mapa"><svg viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button><button class="r" id="bSom" aria-label="Som"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9z"/><path class="on" d="M18 9q2 3 0 6"/><path class="off" d="m17 9 5 6m0-6-5 6" hidden/></svg></button><button class="r" id="bAj" aria-label="Como jogar"><svg viewBox="0 0 24 24"><path d="M8 9q0-5 4-5t4 4q0 3-4 5v1M12 19v.5"/></svg></button></div></div>
+  <div id="faixa" role="status"><h2></h2><p></p></div>
+  <button class="o" id="agir" hidden><kbd class="tec">E</kbd> Entrar no carrinho</button>
+  <div id="manche"><i></i></div>
+  <div id="acoes">
+    <button class="ac" id="bCarro" style="--c:#2f6fd0"><svg viewBox="0 0 24 24"><path d="M4 15v-3l2-5h9l4 5h1v3zM4 15h16"/><circle cx="8" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><b>Entrar</b><kbd>E</kbd></button>
+    <button class="ac" id="bEsc" style="--c:#1597b8"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 9q2-3 5-3"/></svg><b>Escudo</b><kbd>Q</kbd></button>
+    <button class="ac" id="bTurbo" style="--c:#d9781a"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><b>Correr</b><kbd>Shift</kbd></button>
+    <button class="ac" id="bPulo" style="--c:#3c9a4a"><svg viewBox="0 0 24 24"><path d="M12 19V6m-6 6 6-6 6 6"/></svg><b>Pular</b><kbd>Espaço</kbd></button>
+  </div>
+  <div class="painel" id="fala" role="status"><img alt=""><div><b>Amanda</b><p></p></div></div>
+  <div id="aviso" role="status"></div>
+</section>
+
+<section class="tela" id="abrir" hidden><h2>Seus presentes chegaram!</h2><p>Toque em cada caixa para abrir. A dourada fica por último.</p></section>
+<section class="tela centro" id="carta" hidden><div class="painel"><img alt="Amanda"><h2 hidden></h2><p></p><button id="bCarta">Abrir o próximo</button></div></section>
+<div id="balao" role="status" hidden><b></b><span>Obrigada por este ano com a gente.</span></div><button id="bHug" hidden>Continuar</button>
+<div id="menuFim" hidden><button id="bPas2">Passear mais</button><button class="o" id="bOut2">Jogar com outra pessoa</button></div>
+<section class="tela centro" id="fim" hidden><div class="painel"><button class="r" id="bFecha" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><img alt="Amanda"><h2>Feliz Natal!</h2><p class="m"></p><div id="nums"></div><div class="meio"><button id="bPasseio">Passear mais</button><button class="o" id="bDeNovo">Jogar com outra pessoa</button></div></div></section>
+
+<script src="three.min.js"></script>
+<script src="base.js"></script>
+<script src="natureza.js"></script>
+<script src="mensagens.js"></script>
+<script src="gente.js"></script>
+<script src="mundo.js"></script>
+<script src="objetos.js"></script>
+<script src="som.js"></script>
+<script>
+// espera a fonte, porque as placas do mundo são pintadas com ela
+Promise.race([document.fonts.load('60px "Lilita One"','Ação'),new Promise(r=>setTimeout(r,4000))]).catch(()=>{}).then(()=>{const s=document.createElement('script');s.src='jogo.js';document.body.append(s)});
+</script>
+</body>
+</html>
