@@ -155,7 +155,7 @@ function criaMundo(cena) {
     pw.push(P(rbox(w, h, d, .1), cor, 0, h / 2, 0)); p.push(P(rbox(w + .3, .55, d + .3, .2), '#a9a3b5', 0, .2, 0));
     const tri = new T.Shape(); const W = w / 2 + .75, H = 2.9; tri.moveTo(-W, 0); tri.quadraticCurveTo(-W * .45, H * .42, 0, H); tri.quadraticCurveTo(W * .45, H * .42, W, 0); tri.lineTo(W - .5, -.12); tri.quadraticCurveTo(W * .38, H * .3, 0, H - .55); tri.quadraticCurveTo(-W * .38, H * .3, -W + .5, -.12); tri.closePath();
     const ex = (dep, b) => new T.ExtrudeGeometry(tri, { depth: dep, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 4, curveSegments: 10 }).translate(0, 0, -dep / 2);
-    p.push(P(ex(d + 1.1, .1), telhado, 0, h - .15, 0), P(ex(d + .9, .2), '#ffffff', 0, h + .2, 0, { s: [.99, 1, 1] }));
+    p.push(P(ex(d + 1.1, .1), telhado, 0, h - .15, 0), P(ex(d + 1.06, .2), '#ffffff', 0, h + .2, 0, { s: [.99, 1, 1] }));
     const emp = new T.Shape(); emp.moveTo(-w / 2 + .1, 0); emp.quadraticCurveTo(-w * .2, 1, 0, 2.5); emp.quadraticCurveTo(w * .2, 1, w / 2 - .1, 0); pw.push(P(new T.ExtrudeGeometry(emp, { depth: d - .3, bevelEnabled: false }).translate(0, 0, -(d - .3) / 2), cor, 0, h - .2, 0));
     p.push(P(rbox(1.05, 2.3, .95, .14), '#b4544a', w * .27, h + 1.9, -d * .15), P(rbox(1.35, .42, 1.25, .18), '#ffffff', w * .27, h + 3.1, -d * .15));
     const f = d / 2;

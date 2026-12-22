@@ -152,12 +152,12 @@ kbd{font:900 14px Nunito,sans-serif;background:#fff;border-radius:8px;padding:3p
 <script src="natureza.js"></script>
 <script src="mensagens.js"></script>
 <script src="gente.js"></script>
-<script src="mundo.js"></script>
+<script src="mundo.js?v=7"></script>
 <script src="objetos.js"></script>
 <script src="som.js"></script>
 <script>
 // espera a fonte, porque as placas do mundo são pintadas com ela
-Promise.race([document.fonts.load('60px "Lilita One"','Ação'),new Promise(r=>setTimeout(r,4000))]).catch(()=>{}).then(()=>{const s=document.createElement('script');s.src='jogo.js';document.body.append(s)});
+Promise.race([document.fonts.load('60px "Lilita One"','Ação'),new Promise(r=>setTimeout(r,4000))]).catch(()=>{}).then(()=>{const s=document.createElement('script');s.src='jogo.js?v=7';document.body.append(s)});
 </script>
 </body>
 </html>

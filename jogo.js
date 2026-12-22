@@ -12,9 +12,9 @@ const cv = $('cv'), R = new T.WebGLRenderer({ canvas: cv, antialias: false, alph
 R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true;
 // Qualidade: começa conforme o aparelho e desce sozinha até ficar fluida [nitidez, suavização, sombra a cada N quadros, brilho]
 const NIVEIS = [[1.5, 4, 2, 1], [1.25, 2, 2, 1], [1, 2, 3, 1], [1, 0, 3, 1], [.8, 0, 4, 0], [.62, 0, 0, 0]];
-let nivel = matchMedia('(pointer:coarse)').matches ? 2 : 1; try { nivel = clamp(Math.max(nivel, (+localStorage.getItem('nivel') || 0) - 1), 0, 5); } catch { }
+let nivel = matchMedia('(pointer:coarse)').matches ? 2 : 1; try { nivel = clamp(Math.max(nivel, (+localStorage.getItem('nivel2') || 0) - 1), 0, 5); } catch { }
 let dpr = 1;
-const cena = new T.Scene(), cam = new T.PerspectiveCamera(55, 1, .1, 900);
+const cena = new T.Scene(), cam = new T.PerspectiveCamera(55, 1, .2, 900);
 { // reflexos suaves para carro, bolas e gelo
   const s = new T.Scene(); s.add(new T.Mesh(new T.SphereGeometry(20, 24, 16), new T.ShaderMaterial({ side: T.BackSide, vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;void main(){vec3 c=mix(vec3(.75,.8,.95),vec3(.22,.5,1.),smoothstep(-.05,.6,p.y));c=mix(c,vec3(.8,.85,.95),smoothstep(0.,-.25,p.y));c+=vec3(3.,2.7,2.2)*smoothstep(.93,.97,dot(p,normalize(vec3(.5,.7,.5))));c+=vec3(1.4)*smoothstep(.9,.95,dot(p,normalize(vec3(-.7,.45,.2))));gl_FragColor=vec4(c,1.);}' })));
   cena.environment = new T.PMREMGenerator(R).fromScene(s, .02).texture;
@@ -409,7 +409,7 @@ function alvo() {
 
 // ───────────── CÂMERA E LAÇO ─────────────
 const alvoCam = new T.Vector3(0, 6, 0), posCam = new T.Vector3(0, 6, 34), foco = new T.Vector3(); let fov = 55, W = 0, Hh = 0, tMini = 0, antCam = '';
-function qualidade(n) { nivel = clamp(n, 0, 5); const q = NIVEIS[nivel]; dpr = Math.min(devicePixelRatio || 1, q[0]); if (q[0] < 1) dpr = q[0] * Math.min(devicePixelRatio || 1, 1.3); Cine.amostras(q[1]); Cine.liga = !!q[3]; try { localStorage.setItem('nivel', nivel); } catch { } tamanho(); }
+function qualidade(n) { nivel = clamp(n, 0, 5); const q = NIVEIS[nivel]; dpr = Math.min(devicePixelRatio || 1, q[0]); if (q[0] < 1) dpr = q[0] * Math.min(devicePixelRatio || 1, 1.3); Cine.amostras(q[1]); Cine.liga = !!q[3]; try { localStorage.setItem('nivel2', nivel); } catch { } tamanho(); }
 function tamanho() { W = innerWidth; Hh = innerHeight; R.setPixelRatio(dpr); R.setSize(W, Hh, false); cam.aspect = W / Hh; Cine.tamanho(R.domElement.width, R.domElement.height); }
 addEventListener('resize', tamanho);
 function camera(dt) {
@@ -458,12 +458,25 @@ function hud() {
   $('bTroca').hidden = !livre; if (perto && etapa === 'carro') $('aviso').classList.remove('on');
   if (k === hudAnt) return; hudAnt = k; q('#bCarro b').textContent = carro ? 'Descer' : perto ? 'Entrar' : 'Chamar'; q('#bTurbo b').textContent = carro ? 'Turbo' : 'Correr'; $('agir').hidden = !perto; $('bEsc').classList.toggle('on', Esc.t > 0);
 }
-const JOGO = self.JOGO = { passo, piloto: null, get s() { return { estado, fase, etapa, pegos, total, corrida, carro, J, x: px(), z: pz(), y: py(), alvo: alvo(), camYaw, hora, tJogo, finais, cartas, ursos, raposa, caixas, pings, congela, turbo, renas, travessia }; }, hora: h => hora = h, usaCarro, tp(x, z, y) { if (carro) Object.assign(carro, { x, z, y: chaoEm(x, z), vx: 0, vz: 0, yaw: y ?? carro.yaw }); else Object.assign(J, { x, z, y: chaoEm(x, z), yaw: y ?? J.yaw }); if (y !== undefined) camYaw = y; }, usaEscudo, final, Obj, Esc, capota: () => carro && capota(carro, 7), abreProximo, cam, qualidade, get nivel() { return nivel; }, pinta: () => { R.shadowMap.needsUpdate = true; Cine.render(cena, cam); }, R, manual: false };
+const JOGO = self.JOGO = { cena, mede, qualidade, get nivel() { return nivel; }, passo, piloto: null, get s() { return { estado, fase, etapa, pegos, total, corrida, carro, J, x: px(), z: pz(), y: py(), alvo: alvo(), camYaw, hora, tJogo, finais, cartas, ursos, raposa, caixas, pings, congela, turbo, renas, travessia }; }, hora: h => hora = h, usaCarro, tp(x, z, y) { if (carro) Object.assign(carro, { x, z, y: chaoEm(x, z), vx: 0, vz: 0, yaw: y ?? carro.yaw }); else Object.assign(J, { x, z, y: chaoEm(x, z), yaw: y ?? J.yaw }); if (y !== undefined) camYaw = y; }, usaEscudo, final, Obj, Esc, capota: () => carro && capota(carro, 7), abreProximo, cam, qualidade, get nivel() { return nivel; }, pinta: () => { R.shadowMap.needsUpdate = true; Cine.render(cena, cam); }, R, manual: false };
 let ant = 0, dtS = .016, nq = 0, soma = 0, cont = [], ruins = 0;
+// qualidade automática: desce quando pesa, sobe quando sobra, e não se engana com janela em segundo plano ou navegador limitado
+let teto = 0, bons = 0, antes = 0, de = 0, fixo = false, subiu = 0;
+function mede(real) {
+  if (real > 1500 || document.hidden || !document.hasFocus()) { soma = 0; cont = []; ruins = bons = 0; return; }
+  soma += real; if (cont.push(real) < 45 && !(soma > 1800 && cont.length > 3)) return;
+  const m = cont.sort((a, b) => a - b)[cont.length >> 1]; soma = 0; cont = [];
+  if (fixo) { if (m < antes * 1.6) return; fixo = false; }
+  if (m > 20.5) {
+    bons = 0; if (++ruins <= (m > 34 ? 0 : 1)) return; ruins = 0;
+    if (nivel >= 5) { if (antes && m > antes * .9) { fixo = true; antes = m; qualidade(de); } return; } // baixar não ajudou: o limite é do navegador, volta ao bonito
+    if (!antes) { antes = m; de = nivel; } if (subiu) teto = Math.max(teto, nivel + 1); subiu = 0; qualidade(nivel + (m > 90 ? 3 : m > 50 ? 2 : 1));
+  } else { ruins = antes = 0; if (++bons >= 5) { bons = 0; if (subiu) { subiu = 0; } else if (nivel > teto) { subiu = 1; qualidade(nivel - 1); } } }
+}
 function laco(t) {
   requestAnimationFrame(laco); if (JOGO.manual) return; const real = t - ant; ant = t; const bruto = Math.min(.05, real / 1000 || .016); dtS = Math.abs(bruto - dtS) > .02 ? bruto : lerp(dtS, bruto, .2); // passo suavizado: menos tremida
   const n = dtS > .024 ? 2 : 1; for (let i = 0; i < n; i++) passo(dtS / n); const cada = NIVEIS[nivel][2]; if (cada && nq++ % cada === 0) R.shadowMap.needsUpdate = true; Cine.render(cena, cam);
-  if (real < 1500 && !document.hidden) { soma += real; if (cont.push(real) >= 45 || (soma > 1800 && cont.length > 3)) { const m = cont.sort((a, b) => a - b)[cont.length >> 1]; soma = 0; cont = []; ruins = m > 20.5 ? ruins + 1 : 0; if (nivel < 5 && ruins > (m > 34 ? 0 : 1)) { qualidade(nivel + (m > 90 ? 3 : m > 50 ? 2 : 1)); ruins = 0; } } } else { soma = 0; cont = []; }
+  mede(real);
 }
 // desenha tudo uma vez antes de começar, para nada engasgar ao aparecer pela primeira vez
 function aquece() { const v = []; cena.traverse(o => { v.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; }); R.shadowMap.needsUpdate = true; cam.position.set(0, 60, 90); cam.lookAt(0, 0, 0); Cine.render(cena, cam); for (const [o, a, b] of v) { o.visible = a; o.frustumCulled = b; } R.shadowMap.needsUpdate = true; }
